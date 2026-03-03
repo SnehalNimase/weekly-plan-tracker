@@ -6,22 +6,6 @@ builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
-// Add CORS
-builder.Services.AddCors(options =>
-{
-    options.AddPolicy("AllowAngular", policy =>
-    {
-        policy.WithOrigins(
-            "http://localhost:4200",
-            "https://weekly-planner-frontend.azurestaticapps.net"
-        )
-        .AllowAnyHeader()
-        .AllowAnyMethod();
-    });
-});
-
-
-
 var app = builder.Build();
 
 // Configure middleware
@@ -32,9 +16,6 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
-
-// Use CORS (before app.MapControllers)
-app.UseCors("AllowAngular");
 
 app.MapControllers();
 

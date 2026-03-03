@@ -1,10 +1,28 @@
+using Microsoft.EntityFrameworkCore;
+using WeeklyPlanner.Core.Interfaces;
+using WeeklyPlanner.Infrastructure.Data;
+using WeeklyPlanner.Infrastructure.Repositories;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container
 builder.Services.AddControllers();
-
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
+
+// Register EF Core with Azure SQL + retry on transient failures
+builder.Services.AddDbContext<WeeklyPlannerDbContext>(options =>
+    options.UseSqlServer(
+        builder.Configuration.GetConnectionString("DefaultConnection"),
+        sqlOptions => sqlOptions.EnableRetryOnFailure(
+            maxRetryCount: 5,
+            maxRetryDelay: TimeSpan.FromSeconds(10),
+            errorNumbersToAdd: null
+        )
+    ));
+
+// Register repositories (Scoped to match DbContext lifetime)
+builder.Services.AddScoped<ITeamMemberRepository, TeamMemberRepository>();
 
 // Add CORS
 builder.Services.AddCors(options =>
@@ -20,9 +38,14 @@ builder.Services.AddCors(options =>
     });
 });
 
-
-
 var app = builder.Build();
+
+// Auto-create tables in Azure SQL if they don't exist yet
+using (var scope = app.Services.CreateScope())
+{
+    var db = scope.ServiceProvider.GetRequiredService<WeeklyPlannerDbContext>();
+    db.Database.EnsureCreated();
+}
 
 // Configure middleware
 if (app.Environment.IsDevelopment())
@@ -32,36 +55,7 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
-
-// Use CORS (before app.MapControllers)
 app.UseCors("AllowAngular");
-
 app.MapControllers();
 
-app.MapGet("/weatherforecast", () =>
-{
-    var summaries = new[]
-    {
-        "Freezing","Bracing","Chilly","Cool","Mild",
-        "Warm","Balmy","Hot","Sweltering","Scorching"
-    };
-
-    var forecast = Enumerable.Range(1, 5).Select(index =>
-        new WeatherForecast(
-            DateOnly.FromDateTime(DateTime.Now.AddDays(index)),
-            Random.Shared.Next(-20, 55),
-            summaries[Random.Shared.Next(summaries.Length)]
-        ))
-        .ToArray();
-
-    return forecast;
-})
-.WithName("GetWeatherForecast")
-.WithOpenApi();
-
 app.Run();
-
-record WeatherForecast(DateOnly Date, int TemperatureC, string? Summary)
-{
-    public int TemperatureF => 32 + (int)(TemperatureC / 0.5556);
-}

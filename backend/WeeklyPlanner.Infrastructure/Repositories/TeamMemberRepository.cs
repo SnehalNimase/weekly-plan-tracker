@@ -20,7 +20,11 @@ public class TeamMemberRepository : ITeamMemberRepository
         member.Id = Guid.NewGuid();
         member.CreatedAt = DateTime.UtcNow;
         member.IsActive = true;
-        member.IsLead = false;
+
+        // First member ever created automatically becomes Team Lead
+        bool anyExists = await _context.TeamMembers.AnyAsync();
+        member.IsLead = !anyExists;
+
         _context.TeamMembers.Add(member);
         await _context.SaveChangesAsync();
         return member;

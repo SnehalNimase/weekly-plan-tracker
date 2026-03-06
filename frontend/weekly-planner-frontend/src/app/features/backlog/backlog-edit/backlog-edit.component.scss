@@ -1,0 +1,85 @@
+.edit-page {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 24px 24px 48px;
+}
+
+.back-btn {
+    color: var(--text-secondary, #6b7280) !important;
+    font-size: 0.85rem !important;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.page-title {
+    margin: 0 0 24px;
+    font-size: 1.5rem;
+    font-weight: 900;
+    font-family: 'Inter', sans-serif;
+    color: var(--text-primary, #111827);
+}
+
+.loading-state {
+    display: flex;
+    justify-content: center;
+    padding: 80px;
+}
+
+/* ── Card ─────────────────────────────────────────────────────────────────── */
+.edit-card {
+    border-radius: 18px !important;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, .08) !important;
+
+    mat-card-content {
+        padding: 32px !important;
+    }
+}
+
+/* ── Archive warning ──────────────────────────────────────────────────────── */
+.archive-warning {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(245, 158, 11, .1);
+    color: #92400e;
+    padding: 10px 14px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+
+    mat-icon {
+        font-size: 18px;
+        flex-shrink: 0;
+    }
+}
+
+/* ── Form ─────────────────────────────────────────────────────────────────── */
+.edit-form {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.full-width {
+    width: 100%;
+}
+
+/* ── Actions ──────────────────────────────────────────────────────────────── */
+.form-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 12px;
+
+    button[mat-flat-button] {
+        height: 44px !important;
+        border-radius: 10px !important;
+        font-weight: 700 !important;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+}

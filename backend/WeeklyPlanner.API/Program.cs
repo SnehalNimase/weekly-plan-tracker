@@ -55,11 +55,11 @@ builder.Services.AddCors(options =>
 
 var app = builder.Build();
 
-// Auto-create tables in Azure SQL if they don't exist yet
+// Apply pending EF Core migrations automatically at startup
 using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<WeeklyPlannerDbContext>();
-    db.Database.EnsureCreated();
+    db.Database.Migrate();
 }
 
 // Configure middleware

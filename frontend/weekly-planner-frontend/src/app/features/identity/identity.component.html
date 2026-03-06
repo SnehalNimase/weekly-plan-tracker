@@ -1,0 +1,40 @@
+<div class="identity-page">
+
+    <div class="identity-header">
+        <h1 class="identity-title">Who are you?</h1>
+        <p class="identity-subtitle">Click your name to get started.</p>
+    </div>
+
+    @if (isLoading()) {
+    <div class="loading-state">
+        <mat-progress-spinner mode="indeterminate" diameter="48" />
+    </div>
+    }
+
+    @if (hasError() && !isLoading()) {
+    <div class="error-state">
+        <mat-icon>error_outline</mat-icon>
+        <p>Could not load team members. Is the API running?</p>
+    </div>
+    }
+
+    @if (!isLoading() && !hasError()) {
+    <div class="member-grid">
+        @for (member of members(); track member.id) {
+        <mat-card class="member-card" (click)="selectMember(member)" (keydown.enter)="selectMember(member)" tabindex="0"
+            role="button" [attr.aria-label]="'Select ' + member.name">
+            <mat-card-content>
+                <div class="avatar-circle" [style.background]="getAvatarColor(member.id)">
+                    {{ getInitials(member.name) }}
+                </div>
+                <h3 class="member-name">{{ member.name }}</h3>
+                <span class="role-badge" [class.lead]="member.isLead">
+                    {{ member.isLead ? 'Team Lead' : 'Team Member' }}
+                </span>
+            </mat-card-content>
+        </mat-card>
+        }
+    </div>
+    }
+
+</div>

@@ -1,0 +1,51 @@
+<div class="home-page">
+
+    <!-- Greeting -->
+    <div class="home-header">
+        <h1 class="greeting">
+            Good {{ getGreeting() }}@if (currentUser(); as u) {<span class="user-hi">, {{ u.name }}</span>}!
+        </h1>
+        <p class="tagline">What do you want to do?</p>
+    </div>
+
+    <!-- Loading state -->
+    @if (isLoading()) {
+    <div class="loading-state">
+        <mat-progress-spinner mode="indeterminate" diameter="42" />
+    </div>
+    }
+
+    @if (!isLoading()) {
+
+    <!-- Info banner -->
+    @if (infoBanner(); as banner) {
+    <div class="info-banner" [class]="banner.type">
+        <mat-icon class="banner-icon">
+            {{ banner.type === 'success' ? 'check_circle' : 'info' }}
+        </mat-icon>
+        <span>{{ banner.text }}</span>
+    </div>
+    }
+
+    <!-- Action card grid -->
+    <div class="card-grid">
+        @for (card of cards(); track card.title) {
+        <mat-card class="action-card" [class.danger]="card.danger" (click)="navigate(card)"
+            (keydown.enter)="navigate(card)" tabindex="0" role="button">
+            <mat-card-content>
+                <div class="card-icon-wrap" [class.danger-icon]="card.danger">
+                    <span class="card-emoji">{{ card.emoji }}</span>
+                </div>
+                <div class="card-text">
+                    <h3 class="card-title">{{ card.title }}</h3>
+                    <p class="card-subtitle">{{ card.subtitle }}</p>
+                </div>
+                <mat-icon class="card-arrow">chevron_right</mat-icon>
+            </mat-card-content>
+        </mat-card>
+        }
+    </div>
+
+    }
+
+</div>

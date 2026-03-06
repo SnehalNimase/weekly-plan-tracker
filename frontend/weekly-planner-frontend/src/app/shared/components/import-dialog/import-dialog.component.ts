@@ -41,7 +41,9 @@ import { DataService } from '../../../core/services/data.service';
         @if (isLoading) {
           <mat-progress-spinner diameter="18" mode="indeterminate" />
         } @else {
-          <mat-icon>restore</mat-icon> Restore Data
+          <ng-container>
+            <mat-icon>restore</mat-icon> Restore Data
+          </ng-container>
         }
       </button>
     </mat-dialog-actions>

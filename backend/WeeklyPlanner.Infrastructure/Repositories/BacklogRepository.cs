@@ -26,15 +26,17 @@ public class BacklogRepository : IBacklogRepository
         return item;
     }
 
-    // 9. Get Backlog (Filters) — excludes archived by default
+    // 9. Get Backlog (Filters) — pass includeArchived=true to include archived items
     public async Task<IEnumerable<BacklogItem>> GetFilteredAsync(
         BacklogItemCategory? category,
         BacklogItemStatus? status,
-        string? search)
+        string? search,
+        bool includeArchived = false)
     {
-        var query = _context.BacklogItems
-            .Where(b => !b.IsArchived)
-            .AsQueryable();
+        var query = _context.BacklogItems.AsQueryable();
+
+        if (!includeArchived)
+            query = query.Where(b => !b.IsArchived);
 
         if (category.HasValue)
             query = query.Where(b => b.Category == category.Value);

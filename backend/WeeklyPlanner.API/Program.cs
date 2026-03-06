@@ -50,7 +50,8 @@ builder.Services.AddCors(options =>
     {
         policy.WithOrigins(
             "http://localhost:4200",
-            "https://weekly-planner-frontend.azurestaticapps.net"
+            "https://weekly-planner-frontend.azurestaticapps.net",
+            "https://proud-pond-0b6674f00.6.azurestaticapps.net"
         )
         .AllowAnyHeader()
         .AllowAnyMethod();

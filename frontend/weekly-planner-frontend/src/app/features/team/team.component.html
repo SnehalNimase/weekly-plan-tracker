@@ -24,7 +24,9 @@
                     @if (isAdding()) {
                     <mat-progress-spinner diameter="18" mode="indeterminate" />
                     } @else {
-                    <mat-icon>add</mat-icon> Add This Person
+                    <ng-container>
+                        <mat-icon>add</mat-icon> Add This Person
+                    </ng-container>
                     }
                 </button>
             </div>

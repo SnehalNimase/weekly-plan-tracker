@@ -1,5 +1,5 @@
 import { Component, OnInit, inject, signal, computed } from '@angular/core';
-import { Router, RouterLink } from '@angular/router';
+import { Router } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
 import {
   ReactiveFormsModule,
@@ -51,7 +51,6 @@ function toDateStr(d: Date): string {
   selector: 'app-cycle-setup',
   standalone: true,
   imports: [
-    RouterLink,
     ReactiveFormsModule,
     MatCardModule,
     MatFormFieldModule,

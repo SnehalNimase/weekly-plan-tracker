@@ -5,19 +5,5 @@
             "/*.{png,jpg,gif,ico,css,js,json,woff,woff2,ttf,svg}"
         ]
     },
-    "routes": [
-        {
-            "route": "/api/*",
-            "rewrite": "https://weekly-planner-api.azurewebsites.net/api/*",
-            "allowedRoles": [
-                "anonymous"
-            ]
-        },
-        {
-            "route": "/*",
-            "serve": "/index.html",
-            "statusCode": 200
-        }
-    ],
     "trailingSlash": "never"
 }

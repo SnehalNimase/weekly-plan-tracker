@@ -1,0 +1,104 @@
+<div class="dashboard-page">
+
+    <button mat-button class="back-btn" (click)="goBack()">
+        <mat-icon>arrow_back</mat-icon> {{ fromPastCycles() ? 'Past Cycles' : 'Home' }}
+    </button>
+
+    @if (isLoading()) {
+    <div class="loading-state"><mat-progress-spinner mode="indeterminate" diameter="44" /></div>
+    }
+
+    @if (!isLoading() && cycle()) {
+    <h1 class="page-title">Week of {{ cycle()!.weekStartDate | date:'MMM d, y' }}</h1>
+    <p class="subtitle">
+        {{ cycle()!.activeMembers }} team members ·
+        {{ cycle()!.activeMembers * 30 }}h total capacity ·
+        <span class="badge-status {{ statusBadgeClass(cycle()!.status) }}">{{ cycle()!.status }}</span>
+    </p>
+
+    <!-- ── Stat Cards ──────────────────────────────────────── -->
+    <div class="stat-cards">
+        @for (card of statCards(); track card.label) {
+        <div class="stat-card" [style.border-left-color]="card.borderColor">
+            <div class="stat-value">{{ card.value }}</div>
+            <div class="stat-label">{{ card.label }}</div>
+            @if (card.sub) { <div class="stat-sub">{{ card.sub }}</div> }
+            @if (card.pct !== undefined) {
+            <div class="stat-bar-track">
+                <div class="stat-bar-fill" [style.width.%]="card.pct" [style.background]="card.borderColor"></div>
+            </div>
+            }
+        </div>
+        }
+    </div>
+
+    <!-- ── Category Breakdown ────────────────────────────────── -->
+    <div class="review-section">
+        <h2 class="section-label">Category Breakdown</h2>
+        <div class="table-card">
+            @for (cat of dashData()!.categories; track cat.categoryName; let last = $last) {
+            <div class="cat-row" (click)="goToCategory(cat.categoryName)">
+                <span class="item-badge {{ catClass(cat.categoryName) }}">{{ catLabel(cat.categoryName) }}</span>
+                <div class="cat-details">
+                    <span class="cat-detail-text">Budget {{ cat.budgetHours }}h</span>
+                    <span class="cat-detail-text">Planned {{ cat.spentHours }}h</span>
+                </div>
+                <div class="cat-bar-wrap">
+                    <div class="bar-track">
+                        <div class="bar-fill" [style.width.%]="catPct(cat)" [style.background]="catBarColor(cat)"></div>
+                    </div>
+                    <span class="bar-pct">{{ catPct(cat) }}%</span>
+                </div>
+                <mat-icon class="row-chevron">chevron_right</mat-icon>
+            </div>
+            @if (!last) { <mat-divider /> }
+            }
+        </div>
+    </div>
+
+    <!-- ── Member Breakdown ──────────────────────────────────── -->
+    <div class="review-section">
+        <h2 class="section-label">Team Members</h2>
+        <div class="table-card">
+            @for (m of dashData()!.members; track m.memberId; let last = $last) {
+            <div class="member-row" (click)="goToMember(m)">
+                <span class="member-name">{{ m.memberName }}</span>
+                <span class="member-hrs">{{ m.completedHours }}h / {{ m.plannedHours }}h</span>
+                <div class="member-bar-wrap">
+                    <div class="bar-track">
+                        <div class="bar-fill" [style.width.%]="memberPct(m)" [style.background]="'#3b82f6'"></div>
+                    </div>
+                </div>
+                <span class="badge-status {{ memberStatusClass(m) }}">{{ memberStatusLabel(m) }}</span>
+                <mat-icon class="row-chevron">chevron_right</mat-icon>
+            </div>
+            @if (!last) { <mat-divider /> }
+            }
+        </div>
+    </div>
+
+    <!-- ── All Tasks (collapsible) ───────────────────────────── -->
+    <div class="review-section">
+        <button mat-button class="toggle-btn" (click)="toggleAllTasks()">
+            <mat-icon>{{ allTasksOpen() ? 'expand_less' : 'expand_more' }}</mat-icon>
+            All Tasks This Week
+        </button>
+        @if (allTasksOpen()) {
+        <div class="table-card">
+            @for (a of ($any(dashData()!).assignments ?? []); track a.id; let last = $last) {
+            <div class="all-task-row">
+                <span class="task-title">{{ a.backlogItemTitle ?? a.title }}</span>
+                <span class="item-badge {{ catClass(a.category) }}">{{ catLabel(a.category) }}</span>
+                <span class="task-member">{{ a.memberName }}</span>
+                <span class="mono">{{ a.plannedHours }}h / {{ a.actualHours ?? 0 }}h</span>
+                <span class="badge-status {{ a.isCompleted ? 'badge-completed' : 'badge-in-progress' }}">
+                    {{ a.isCompleted ? 'Done' : 'In Progress' }}
+                </span>
+            </div>
+            @if (!last) { <mat-divider /> }
+            }
+        </div>
+        }
+    </div>
+    }
+</div>

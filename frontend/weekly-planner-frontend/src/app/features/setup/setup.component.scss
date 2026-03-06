@@ -1,0 +1,210 @@
+/* ── Page wrapper — full viewport centering ─────────────────────────────── */
+.setup-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 48px 16px 48px;
+    background: var(--page-bg, #f3f4f6);
+}
+
+/* ── Card ───────────────────────────────────────────────────────────────── */
+.setup-card {
+    width: 100%;
+    max-width: 560px;
+    border-radius: 20px !important;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1) !important;
+
+    mat-card-content {
+        padding: 32px !important;
+    }
+}
+
+/* ── Header ─────────────────────────────────────────────────────────────── */
+.setup-header {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.setup-emoji {
+    font-size: 3rem;
+    display: block;
+    margin-bottom: 12px;
+}
+
+.setup-title {
+    margin: 0 0 8px;
+    font-size: 1.5rem;
+    font-weight: 900;
+    font-family: 'Inter', sans-serif;
+    color: var(--text-primary, #111827);
+}
+
+.setup-subtitle {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--text-secondary, #6b7280);
+    line-height: 1.5;
+}
+
+/* ── Add row ────────────────────────────────────────────────────────────── */
+.add-row {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin: 24px 0 4px;
+
+    .name-field {
+        flex: 1;
+    }
+
+    &::ng-deep .mat-mdc-form-field-subscript-wrapper {
+        display: none;
+    }
+}
+
+.add-btn {
+    height: 56px !important;
+    border-radius: 10px !important;
+    white-space: nowrap;
+    font-weight: 700 !important;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* ── Member list ─────────────────────────────────────────────────────────── */
+.member-list {
+    margin: 8px 0;
+}
+
+.empty-hint {
+    text-align: center;
+    padding: 24px 0;
+    font-size: 0.88rem;
+    color: var(--text-secondary, #9ca3af);
+}
+
+.member-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 0;
+    flex-wrap: wrap;
+}
+
+.member-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.avatar-circle {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #fff;
+}
+
+.member-name {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text-primary, #111827);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+}
+
+.lead-badge {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.member-actions {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.make-lead-btn {
+    height: 30px !important;
+    font-size: 0.75rem !important;
+    padding: 0 10px !important;
+    border-radius: 8px !important;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+
+    mat-icon {
+        font-size: 14px;
+        width: 14px;
+        height: 14px;
+        color: #f59e0b;
+    }
+}
+
+.remove-btn {
+    height: 30px !important;
+    font-size: 0.75rem !important;
+    padding: 0 10px !important;
+    border-radius: 8px !important;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: #ef4444 !important;
+    border-color: rgba(239, 68, 68, .4) !important;
+
+    &:hover {
+        background: rgba(239, 68, 68, .06) !important;
+    }
+
+    mat-icon {
+        font-size: 14px;
+        width: 14px;
+        height: 14px;
+    }
+}
+
+/* ── Done row ───────────────────────────────────────────────────────────── */
+.done-row {
+    margin-top: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.done-btn {
+    width: 100%;
+    height: 48px !important;
+    font-size: 0.95rem !important;
+    font-weight: 700 !important;
+    border-radius: 12px !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.warn-hint {
+    margin: 0;
+    font-size: 0.8rem;
+    color: #f59e0b;
+    text-align: center;
+}

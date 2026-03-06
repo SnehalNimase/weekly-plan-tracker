@@ -1,0 +1,138 @@
+<div class="page-container">
+
+    <!-- Header -->
+    <div class="page-header">
+        <div class="header-icon"><mat-icon>group</mat-icon></div>
+        <div>
+            <h1>Manage Team</h1>
+            <p class="subtitle">Add members, assign the team lead, and manage the roster</p>
+        </div>
+    </div>
+
+    <!-- ── Add Member ─────────────────────────────────────────────────────── -->
+    <mat-card class="add-card">
+        <mat-card-content>
+            <div class="add-row">
+                <mat-form-field appearance="outline" class="name-field">
+                    <mat-label>New member name</mat-label>
+                    <mat-icon matPrefix>person_add</mat-icon>
+                    <input matInput [(ngModel)]="newMemberName" placeholder="Type name here" (keyup.enter)="addMember()"
+                        maxlength="50" />
+                </mat-form-field>
+                <button mat-flat-button color="primary" class="add-btn" (click)="addMember()"
+                    [disabled]="!newMemberName.trim() || isAdding()">
+                    @if (isAdding()) {
+                    <mat-progress-spinner diameter="18" mode="indeterminate" />
+                    } @else {
+                    <mat-icon>add</mat-icon> Add This Person
+                    }
+                </button>
+            </div>
+        </mat-card-content>
+    </mat-card>
+
+    <!-- ── Member List ────────────────────────────────────────────────────── -->
+    @if (isLoading()) {
+    <div class="loading-state">
+        <mat-progress-spinner mode="indeterminate" diameter="40" />
+    </div>
+    }
+
+    @if (!isLoading()) {
+    <mat-card class="members-card">
+        <mat-card-content>
+
+            <!-- Team Lead row -->
+            @if (lead(); as leadMember) {
+            <div class="member-row lead-row">
+                <div class="member-left">
+                    <div class="avatar" [style.background]="avatarColor(leadMember.id)">
+                        {{ getInitials(leadMember.name) }}
+                    </div>
+                    <div class="member-info">
+                        <span class="member-name">
+                            {{ leadMember.name }}
+                            @if (isCurrentUser(leadMember)) {
+                            <span class="you-badge">You</span>
+                            }
+                        </span>
+                    </div>
+                </div>
+                <div class="member-actions">
+                    <span class="lead-badge">
+                        <mat-icon>star</mat-icon> Team Lead
+                    </span>
+                    <button mat-stroked-button class="remove-btn" (click)="removeMember(leadMember)"
+                        matTooltip="Cannot remove the Lead — assign another Lead first">
+                        <mat-icon>remove_circle_outline</mat-icon> Remove
+                    </button>
+                </div>
+            </div>
+            }
+
+            <!-- Divider if both sections have members -->
+            @if (lead() && activeMembers().length > 0) {
+            <div class="section-divider"></div>
+            }
+
+            <!-- Active member rows -->
+            @for (member of activeMembers(); track member.id) {
+            <div class="member-row">
+                <div class="member-left">
+                    <div class="avatar" [style.background]="avatarColor(member.id)">
+                        {{ getInitials(member.name) }}
+                    </div>
+                    <div class="member-info">
+                        <span class="member-name">
+                            {{ member.name }}
+                            @if (isCurrentUser(member)) {
+                            <span class="you-badge">You</span>
+                            }
+                        </span>
+                    </div>
+                </div>
+                <div class="member-actions">
+                    <button mat-stroked-button class="make-lead-btn" (click)="makeLead(member)">
+                        <mat-icon>star_border</mat-icon> Make Lead
+                    </button>
+                    <button mat-stroked-button class="remove-btn" (click)="removeMember(member)">
+                        <mat-icon>remove_circle_outline</mat-icon> Remove
+                    </button>
+                </div>
+            </div>
+            }
+
+            <!-- Empty state -->
+            @if (!lead() && activeMembers().length === 0 && !isLoading()) {
+            <div class="empty-state">
+                <mat-icon>group_off</mat-icon>
+                <p>No team members yet. Add the first one above.</p>
+            </div>
+            }
+
+            <!-- Inactive section -->
+            @if (inactiveMembers().length > 0) {
+            <div class="section-divider"></div>
+            <p class="section-label">Inactive / Removed</p>
+            @for (member of inactiveMembers(); track member.id) {
+            <div class="member-row inactive-row">
+                <div class="member-left">
+                    <div class="avatar inactive-avatar">
+                        {{ getInitials(member.name) }}
+                    </div>
+                    <span class="member-name inactive-name">{{ member.name }}</span>
+                </div>
+                <div class="member-actions">
+                    <button mat-stroked-button (click)="removeMember(member)" class="remove-btn">
+                        <mat-icon>delete_forever</mat-icon> Remove
+                    </button>
+                </div>
+            </div>
+            }
+            }
+
+        </mat-card-content>
+    </mat-card>
+    }
+
+</div>

@@ -1,0 +1,51 @@
+@if (!hideNavbar()) {
+<mat-toolbar class="navbar">
+  <div class="navbar-inner">
+
+    <!-- Brand -->
+    <a routerLink="/home" class="brand">
+      <mat-icon class="brand-icon">event_note</mat-icon>
+      <span class="brand-name">Weekly Plan Tracker</span>
+    </a>
+
+    <!-- Right side -->
+    <div class="nav-actions">
+
+      <!-- User name + role badge (only when logged in) -->
+      @if (currentUser(); as user) {
+      <div class="user-block">
+        <div class="user-avatar" [class.lead-avatar]="isLead()">
+          {{ getInitials(user.name) }}
+        </div>
+        <div class="user-info">
+          <span class="user-name">{{ user.name }}</span>
+          <span class="role-chip" [class.lead]="isLead()">
+            {{ isLead() ? '⭐ Team Lead' : '👤 Member' }}
+          </span>
+        </div>
+      </div>
+
+      <!-- Switch user -->
+      <a mat-button routerLink="/identity" class="nav-link" matTooltip="Change identity">
+        <mat-icon>swap_horiz</mat-icon> Switch
+      </a>
+      }
+
+      <!-- Home link — hidden when already on /home or /identity -->
+      @if (!isOnHomeOrIdentity()) {
+      <a mat-button routerLink="/home" class="nav-link" matTooltip="Go to hub">
+        <mat-icon>home</mat-icon> Home
+      </a>
+      }
+
+      <!-- Dark / Light toggle -->
+      <button mat-icon-button (click)="toggleDarkMode()"
+        [matTooltip]="isDarkMode() ? 'Switch to Light' : 'Switch to Dark'">
+        <mat-icon>{{ isDarkMode() ? 'light_mode' : 'dark_mode' }}</mat-icon>
+      </button>
+
+    </div>
+
+  </div>
+</mat-toolbar>
+}

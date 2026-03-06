@@ -1,0 +1,122 @@
+<div class="setup-page">
+
+    <button mat-button class="back-btn" (click)="router.navigate(['/home'])">
+        <mat-icon>arrow_back</mat-icon> Home
+    </button>
+
+    <h1 class="page-title">Set Up This Week's Plan</h1>
+
+    <mat-card class="setup-card">
+        <mat-card-content>
+
+            <!-- ── Section 1: Planning Date ──────────────────────────────── -->
+            <section class="form-section">
+                <h2 class="section-label">Planning date (pick a Tuesday)</h2>
+                <div class="date-row">
+                    <mat-form-field appearance="outline" class="date-field">
+                        <mat-label>Week start date</mat-label>
+                        <input matInput type="date" [formControl]="dateCtrl" />
+                        @if (dateCtrl.invalid && dateCtrl.touched) {
+                        <mat-error>Planning must start on a Tuesday.</mat-error>
+                        }
+                    </mat-form-field>
+                </div>
+                @if (workPeriod()) {
+                <p class="work-period">📅 {{ workPeriod() }}</p>
+                }
+            </section>
+
+            <mat-divider />
+
+            <!-- ── Section 2: Team Members ────────────────────────────────── -->
+            <section class="form-section">
+                <h2 class="section-label">Who is working this week?</h2>
+
+                @if (isLoadingMembers()) {
+                <div class="loading-inline">
+                    <mat-progress-spinner mode="indeterminate" diameter="28" />
+                </div>
+                } @else {
+                <div class="member-checkboxes">
+                    @for (member of members(); track member.id) {
+                    <label class="member-check-row" (click)="toggleMember(member.id)">
+                        <input type="checkbox" [checked]="isSelected(member.id)" (change)="toggleMember(member.id)"
+                            (click)="$event.stopPropagation()" />
+                        <span class="member-check-name">{{ member.name }}</span>
+                        @if (member.isLead) {
+                        <span class="role-chip">Team Lead</span>
+                        }
+                    </label>
+                    }
+                </div>
+                <p class="member-summary">
+                    Team members selected: <strong>{{ selectedCount() }}</strong>.
+                    Total hours to plan: <strong>{{ totalHours() }}h</strong>.
+                </p>
+                }
+            </section>
+
+            <mat-divider />
+
+            <!-- ── Section 3: Hour Split ───────────────────────────────────── -->
+            <section class="form-section">
+                <h2 class="section-label">How should the hours be split?</h2>
+
+                <div class="pct-row">
+                    <div class="pct-field">
+                        <label class="pct-label client-label">Client Focused %</label>
+                        <input type="number" class="pct-input" min="0" max="100" step="1" [formControl]="pctClient" />
+                    </div>
+                    <div class="pct-field">
+                        <label class="pct-label tech-label">Tech Debt %</label>
+                        <input type="number" class="pct-input" min="0" max="100" step="1" [formControl]="pctTech" />
+                    </div>
+                    <div class="pct-field">
+                        <label class="pct-label rd-label">R&amp;D %</label>
+                        <input type="number" class="pct-input" min="0" max="100" step="1" [formControl]="pctRd" />
+                    </div>
+                </div>
+
+                <!-- Total indicator -->
+                <p class="pct-total" [class.valid]="pctTotal() === 100" [class.invalid]="pctTotal() !== 100">
+                    @if (pctTotal() === 100) {
+                    ✓ Total: 100%
+                    } @else {
+                    Total: {{ pctTotal() }}% (must be 100%)
+                    }
+                </p>
+
+                <!-- Budget hour pills -->
+                @if (totalHours() > 0) {
+                <div class="budget-pills">
+                    <span class="budget-pill client">
+                        Client Focused &nbsp;<strong>{{ budgetClient() }}h</strong>
+                    </span>
+                    <span class="budget-pill tech">
+                        Tech Debt &nbsp;<strong>{{ budgetTech() }}h</strong>
+                    </span>
+                    <span class="budget-pill rd">
+                        R&amp;D &nbsp;<strong>{{ budgetRd() }}h</strong>
+                    </span>
+                </div>
+                }
+            </section>
+
+            <mat-divider />
+
+            <!-- ── Action button ───────────────────────────────────────────── -->
+            <div class="action-row">
+                <button mat-flat-button color="primary" class="open-btn" (click)="openPlanning()"
+                    [disabled]="!canSubmit()">
+                    @if (isSaving()) {
+                    <mat-progress-spinner diameter="20" mode="indeterminate" />
+                    } @else {
+                    <mat-icon>play_circle</mat-icon>
+                    }
+                    Open Planning for the Team
+                </button>
+            </div>
+
+        </mat-card-content>
+    </mat-card>
+</div>

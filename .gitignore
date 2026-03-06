@@ -9,6 +9,7 @@ backend/**/obj/
 *.suo
 *.user
 .vs/
+response.json
 
 # Angular
 frontend/node_modules/

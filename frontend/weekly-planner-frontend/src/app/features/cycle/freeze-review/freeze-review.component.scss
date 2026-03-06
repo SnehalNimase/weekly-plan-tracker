@@ -1,0 +1,202 @@
+.freeze-page {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 24px 24px 48px;
+}
+
+.back-btn {
+    color: var(--text-secondary, #6b7280) !important;
+    margin-bottom: 12px;
+}
+
+.page-title {
+    margin: 0 0 4px;
+    font-size: 1.6rem;
+    font-weight: 900;
+    font-family: 'Inter', sans-serif;
+    color: var(--text-primary, #111827);
+}
+
+.subtitle {
+    margin: 0 0 28px;
+    font-size: 0.88rem;
+    color: var(--text-secondary, #6b7280);
+}
+
+.loading-state {
+    display: flex;
+    justify-content: center;
+    padding: 80px;
+}
+
+/* ── Section wrapper ──────────────────────────────────────────────────────── */
+.review-section {
+    margin-bottom: 28px;
+}
+
+.section-label {
+    margin: 0 0 12px;
+    font-size: 0.82rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    color: var(--text-secondary, #6b7280);
+}
+
+/* ── Summary table ────────────────────────────────────────────────────────── */
+.summary-table {
+    background: var(--card-bg, #fff);
+    border: 1px solid var(--border-color, rgba(0, 0, 0, .08));
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.summary-header {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1.5fr;
+    padding: 10px 20px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    color: var(--text-secondary, #9ca3af);
+    background: rgba(0, 0, 0, .02);
+}
+
+.summary-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1.5fr;
+    align-items: center;
+    padding: 14px 20px;
+
+    &.member-row {
+        grid-template-columns: 2fr 1fr 1.5fr;
+    }
+}
+
+.mono {
+    font-size: 0.9rem;
+    font-weight: 600;
+    font-family: 'Roboto Mono', monospace;
+}
+
+.member-name {
+    font-weight: 700;
+    font-size: 0.92rem;
+    color: var(--text-primary, #111827);
+}
+
+.status-cell {
+    font-size: 0.82rem;
+    font-weight: 700;
+}
+
+.status-ok {
+    color: #10b981;
+}
+
+.status-warn {
+    color: #f59e0b;
+}
+
+.status-over {
+    color: #ef4444;
+}
+
+.status-pending {
+    color: var(--text-secondary, #9ca3af);
+}
+
+/* ── Shared item badge ───── re-uses global .badge-client/tech/rd ─────────── */
+.item-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* ── Validation panel ─────────────────────────────────────────────────────── */
+.issues-panel {
+    background: rgba(239, 68, 68, .06);
+    border: 1.5px solid rgba(239, 68, 68, .25);
+    border-radius: 14px;
+    padding: 16px 20px;
+    margin-bottom: 24px;
+}
+
+.issues-title {
+    margin: 0 0 10px;
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: #ef4444;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    mat-icon {
+        font-size: 18px;
+    }
+}
+
+.issues-list {
+    margin: 0;
+    padding-left: 20px;
+    font-size: 0.85rem;
+    color: var(--text-primary, #111827);
+    line-height: 1.8;
+}
+
+.all-good-panel {
+    background: rgba(16, 185, 129, .07);
+    border: 1.5px solid rgba(16, 185, 129, .3);
+    border-radius: 14px;
+    padding: 14px 20px;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #065f46;
+
+    mat-icon {
+        color: #10b981;
+    }
+}
+
+/* ── Action row ───────────────────────────────────────────────────────────── */
+.action-row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.freeze-btn {
+    height: 46px !important;
+    border-radius: 12px !important;
+    font-weight: 700 !important;
+    font-size: 0.95rem !important;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0 24px !important;
+}
+
+.cancel-btn {
+    height: 46px !important;
+    border-radius: 12px !important;
+    font-weight: 700 !important;
+    font-size: 0.95rem !important;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #ef4444 !important;
+    border-color: rgba(239, 68, 68, .4) !important;
+
+    &:hover {
+        background: rgba(239, 68, 68, .06) !important;
+    }
+}

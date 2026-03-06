@@ -1,0 +1,81 @@
+<div class="setup-page">
+    <mat-card class="setup-card">
+        <mat-card-content>
+
+            <!-- Header -->
+            <div class="setup-header">
+
+                <h1 class="setup-title">Welcome! Let's set up your team.</h1>
+                <p class="setup-subtitle">Add the people on your team. The first person automatically becomes the
+                    <strong>Team Lead</strong>.
+                </p>
+            </div>
+
+            <mat-divider />
+
+            <!-- Add person row -->
+            <div class="add-row">
+                <mat-form-field appearance="outline" class="name-field">
+                    <mat-label>Type a name here</mat-label>
+                    <input matInput [(ngModel)]="newName" (keydown)="onKeydown($event)" placeholder="e.g. Alice Chen"
+                        maxlength="50" />
+                </mat-form-field>
+                <button mat-flat-button color="primary" class="add-btn" (click)="addPerson()"
+                    [disabled]="!newName.trim()">
+                    <mat-icon>person_add</mat-icon>
+                    Add This Person
+                </button>
+            </div>
+
+            <!-- Member list -->
+            <div class="member-list">
+                @if (members().length === 0) {
+                <p class="empty-hint">No team members added yet.</p>
+                }
+                @for (member of members(); track member.name; let i = $index) {
+                @if (i > 0) { <mat-divider /> }
+                <div class="member-row">
+                    <div class="member-left">
+                        <div class="avatar-circle" [style.background]="member.isLead ? '#f59e0b' : '#6366f1'">
+                            {{ member.name[0].toUpperCase() }}
+                        </div>
+                        <span class="member-name">{{ member.name }}</span>
+                        @if (member.isLead) {
+                        <span class="badge lead-badge">Team Lead</span>
+                        }
+                    </div>
+                    <div class="member-actions">
+                        @if (!member.isLead) {
+                        <button mat-stroked-button class="make-lead-btn" (click)="makeLead(i)">
+                            <mat-icon>star</mat-icon> Make Lead
+                        </button>
+                        }
+                        <button mat-stroked-button class="remove-btn" (click)="remove(i)">
+                            <mat-icon>close</mat-icon> Remove
+                        </button>
+                    </div>
+                </div>
+                }
+            </div>
+
+            <mat-divider />
+
+            <!-- Done button -->
+            <div class="done-row">
+                <button mat-flat-button color="primary" class="done-btn" (click)="finish()"
+                    [disabled]="!canFinish() || isLoading()">
+                    @if (isLoading()) {
+                    <mat-progress-spinner diameter="18" mode="indeterminate" />
+                    } @else {
+                    <mat-icon>check_circle</mat-icon>
+                    }
+                    Done — Go to Home Screen
+                </button>
+                @if (members().length > 0 && !hasLead()) {
+                <p class="warn-hint">Please assign a Team Lead before continuing.</p>
+                }
+            </div>
+
+        </mat-card-content>
+    </mat-card>
+</div>

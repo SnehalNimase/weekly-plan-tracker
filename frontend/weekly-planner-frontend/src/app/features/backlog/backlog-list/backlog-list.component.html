@@ -1,0 +1,108 @@
+<div class="backlog-page">
+
+    <!-- Saved toast -->
+    @if (savedToast()) {
+    <div class="saved-toast">Changes saved ✓</div>
+    }
+
+    <!-- Header -->
+    <div class="page-header">
+        <div class="header-top">
+            <button mat-button class="back-btn" (click)="router.navigate(['/home'])">
+                <mat-icon>arrow_back</mat-icon> Home
+            </button>
+            @if (archivedCount() > 0) {
+            <button mat-stroked-button class="archives-badge" (click)="setStatus('archived')">
+                🗂 Archives ({{ archivedCount() }})
+            </button>
+            }
+        </div>
+        <h1 class="page-title">Manage Backlog</h1>
+        <button mat-flat-button color="primary" class="add-btn" (click)="addNew()">
+            <mat-icon>add</mat-icon> Add a New Backlog Item
+        </button>
+    </div>
+
+    <!-- Filter bar -->
+    <div class="filter-bar">
+        <!-- Category group toggles -->
+        <div class="group-toggles">
+            <button class="group-pill client" [class.active]="isGroupActive('client')" (click)="toggleGroup('client')">
+                Client Focused
+            </button>
+            <button class="group-pill tech" [class.active]="isGroupActive('tech')" (click)="toggleGroup('tech')">
+                Tech Debt
+            </button>
+            <button class="group-pill rd" [class.active]="isGroupActive('rd')" (click)="toggleGroup('rd')">
+                R&amp;D
+            </button>
+        </div>
+
+        <!-- Status filter -->
+        <select class="status-select" [value]="statusFilter()" (change)="setStatus($any($event.target).value)">
+            <option value="available">Available Only</option>
+            <option value="all">Show All</option>
+            <option value="archived">Archived</option>
+        </select>
+
+        <!-- Search -->
+        <div class="search-wrap">
+            <mat-icon class="search-icon">search</mat-icon>
+            <input class="search-input" type="text" placeholder="Search by title..." [value]="searchQuery()"
+                (input)="searchQuery.set($any($event.target).value)" />
+        </div>
+    </div>
+
+    <!-- Loading -->
+    @if (isLoading()) {
+    <div class="loading-state">
+        <mat-progress-spinner mode="indeterminate" diameter="42" />
+    </div>
+    }
+
+    <!-- Item list -->
+    @if (!isLoading()) {
+    <div class="item-list">
+        @if (filteredItems().length === 0 && items().length === 0) {
+        <div class="empty-state">
+            <mat-icon>inbox</mat-icon>
+            <p>No backlog items yet. Click <strong>Add a New Backlog Item</strong> to get started.</p>
+        </div>
+        } @else if (filteredItems().length === 0) {
+        <div class="empty-state">
+            <mat-icon>filter_list_off</mat-icon>
+            <p>No backlog items match your filter.</p>
+        </div>
+        }
+
+        @for (item of filteredItems(); track item.id; let last = $last) {
+        <div class="item-row">
+            <div class="item-main">
+                <span class="item-title">{{ item.title }}</span>
+                <span class="item-badge {{ getCategoryClass(item.category) }}">
+                    {{ getCategoryLabel(item.category) }}
+                </span>
+                @if (item.isArchived) {
+                <span class="status-badge archived">Archived</span>
+                }
+                @if (item.estimatedHours) {
+                <span class="est-hours">{{ item.estimatedHours }} est.</span>
+                }
+            </div>
+            <div class="item-actions">
+                <button mat-stroked-button class="edit-btn" (click)="editItem(item.id)">
+                    <mat-icon>edit</mat-icon> View &amp; Edit
+                </button>
+                @if (!item.isArchived) {
+                <button mat-stroked-button class="archive-btn" (click)="archiveItem(item)">
+                    <mat-icon>archive</mat-icon> Archive
+                </button>
+                }
+            </div>
+        </div>
+        @if (!last) { <mat-divider /> }
+        }
+    </div>
+    }
+
+</div>

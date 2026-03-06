@@ -1,0 +1,147 @@
+/* ── Page wrapper ────────────────────────────────────────────────────────── */
+.identity-page {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 48px 24px 32px;
+}
+
+/* ── Header ─────────────────────────────────────────────────────────────── */
+.identity-header {
+    text-align: center;
+    margin-bottom: 36px;
+}
+
+.identity-title {
+    margin: 0 0 8px;
+    font-size: clamp(1.8rem, 4vw, 2.4rem);
+    font-weight: 900;
+    font-family: 'Inter', sans-serif;
+    color: var(--text-primary, #111827);
+    letter-spacing: -0.02em;
+}
+
+.identity-subtitle {
+    margin: 0;
+    font-size: 1rem;
+    color: var(--text-secondary, #6b7280);
+}
+
+/* ── States ─────────────────────────────────────────────────────────────── */
+.loading-state {
+    display: flex;
+    justify-content: center;
+    padding: 60px;
+}
+
+.error-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 48px;
+    color: var(--text-secondary, #9ca3af);
+
+    mat-icon {
+        font-size: 48px;
+        width: 48px;
+        height: 48px;
+        color: #ef4444;
+        opacity: .6;
+    }
+
+    p {
+        margin: 0;
+        font-size: 0.9rem;
+        text-align: center;
+    }
+}
+
+/* ── Member grid ─────────────────────────────────────────────────────────── */
+.member-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+
+    @media (max-width: 640px) {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    @media (max-width: 400px) {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ── Member card ─────────────────────────────────────────────────────────── */
+.member-card {
+    border-radius: 16px !important;
+    border: 2px solid var(--border-color, rgba(0, 0, 0, 0.1)) !important;
+    cursor: pointer;
+    transition: border-color 0.18s, box-shadow 0.18s, background 0.18s, transform 0.18s !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06) !important;
+    outline: none;
+
+    &:hover,
+    &:focus {
+        border-color: var(--mat-sys-primary, #6366f1) !important;
+        background: rgba(99, 102, 241, .04) !important;
+        transform: translateY(-3px);
+        box-shadow: 0 8px 24px rgba(99, 102, 241, .16) !important;
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--mat-sys-primary, #6366f1);
+        outline-offset: 2px;
+    }
+
+    mat-card-content {
+        display: flex !important;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        padding: 28px 16px !important;
+    }
+}
+
+/* ── Avatar ─────────────────────────────────────────────────────────────── */
+.avatar-circle {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* ── Name ───────────────────────────────────────────────────────────────── */
+.member-name {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 700;
+    font-family: 'Inter', sans-serif;
+    color: var(--text-primary, #111827);
+    text-align: center;
+}
+
+/* ── Role badge ─────────────────────────────────────────────────────────── */
+.role-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 12px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    background: rgba(59, 130, 246, .12);
+    color: #1d4ed8;
+    /* default → blue/Member */
+
+    &.lead {
+        background: #fef3c7;
+        color: #92400e;
+    }
+
+    /* amber → Lead */
+}

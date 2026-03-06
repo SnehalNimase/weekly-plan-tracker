@@ -1,0 +1,75 @@
+<div class="pick-page">
+
+    <!-- Toast -->
+    @if (toastMessage()) {
+    <div class="top-toast">{{ toastMessage() }}</div>
+    }
+
+    <button mat-button class="back-btn" (click)="goBack()">
+        <mat-icon>arrow_back</mat-icon> Go Back
+    </button>
+
+    <h1 class="page-title">Pick a Backlog Item</h1>
+    <p class="hours-left-line">You have <strong>{{ myHoursLeft() }}h</strong> left to plan.</p>
+
+    <!-- Category budget pills -->
+    <div class="budget-pills">
+        @for (c of catBudgetLeft(); track c.key) {
+        <span class="budget-pill {{ c.cssClass }}" [class.empty]="c.leftHours === 0">
+            {{ c.label }}: {{ c.leftHours }}h left
+        </span>
+        }
+    </div>
+
+    @if (isLoading()) {
+    <div class="loading-state">
+        <mat-progress-spinner mode="indeterminate" diameter="40" />
+    </div>
+    }
+
+    @if (!isLoading()) {
+    <!-- Search -->
+    <div class="search-wrap">
+        <mat-icon class="search-icon">search</mat-icon>
+        <input class="search-input" type="text" placeholder="Search by title..." [value]="searchQuery()"
+            (input)="searchQuery.set($any($event.target).value)" />
+    </div>
+
+    <!-- Item list -->
+    @if (filteredItems().length === 0) {
+    <div class="empty-state">
+        <mat-icon>inventory_2</mat-icon>
+        <p>No available backlog items to pick.</p>
+    </div>
+    }
+
+    <div class="pick-list">
+        @for (item of filteredItems(); track item.id; let last = $last) {
+        <div class="pick-row">
+            <div class="pick-main">
+                <div class="pick-title-row">
+                    <span class="pick-title">{{ item.title }}</span>
+                    <span class="item-badge {{ catClass(item.category) }}">{{ catLabel(item.category) }}</span>
+                    @if (item.estimatedHours) {
+                    <span class="est">{{ item.estimatedHours }}h est.</span>
+                    }
+                </div>
+                @if (item.description) {
+                <p class="pick-desc">{{ item.description }}</p>
+                }
+                @if (someonePicked(item)) {
+                <span class="someone-picked">Someone picked this</span>
+                }
+            </div>
+            <div class="pick-action">
+                <button mat-flat-button color="primary" class="pick-btn" (click)="pickItem(item)">
+                    <mat-icon>add</mat-icon> Pick This Item
+                </button>
+            </div>
+        </div>
+        @if (!last) { <mat-divider /> }
+        }
+    </div>
+    }
+
+</div>

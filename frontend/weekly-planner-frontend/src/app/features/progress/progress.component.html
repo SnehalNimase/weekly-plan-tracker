@@ -1,0 +1,101 @@
+<div class="progress-page">
+
+    <!-- Top toast -->
+    @if (toastMessage()) {
+    <div class="top-toast">{{ toastMessage() }}</div>
+    }
+
+    <button mat-button class="back-btn" routerLink="/home">
+        <mat-icon>arrow_back</mat-icon> Home
+    </button>
+    <h1 class="page-title">Update My Progress</h1>
+    @if (cycle()) {
+    <p class="subtitle">Week of {{ cycle()!.weekStartDate | date:'MMM d, y' }}. Keep your tasks up to date.</p>
+    }
+
+    @if (isLoading()) {
+    <div class="loading-state"><mat-progress-spinner mode="indeterminate" diameter="44" /></div>
+    }
+
+    @if (!isLoading()) {
+
+    <!-- Info bar + progress bar -->
+    <div class="info-bar">
+        <span>Your hours: <strong>{{ totalCompleted() }}h</strong> completed of <strong>{{ totalPlanned() }}h</strong>
+            planned.</span>
+        <div class="progress-wrap">
+            <div class="progress-track">
+                <div class="progress-fill" [style.width.%]="progressPct()" [style.background]="progressColor()">
+                </div>
+            </div>
+            <span class="progress-pct">{{ progressPct() }}%</span>
+        </div>
+    </div>
+
+    <!-- My tasks -->
+    <div class="section">
+        <h2 class="section-label">My Assigned Tasks</h2>
+        @if (myTasks().length === 0) {
+        <div class="empty-state">
+            <mat-icon>task_alt</mat-icon>
+            <p>You have no tasks assigned this week.</p>
+        </div>
+        } @else {
+        <div class="task-list">
+            @for (task of myTasks(); track task.assignmentId; let last = $last) {
+            <div class="task-row">
+                <div class="task-main">
+                    <span class="task-title">{{ task.title }}</span>
+                    <span class="item-badge {{ catClass(task.category) }}">{{ catLabel(task.category) }}</span>
+                    <span class="task-hours">{{ task.plannedHours }}h</span>
+                    <span class="badge-status {{ statusClass(task.status) }}">{{ statusLabel(task.status) }}</span>
+                </div>
+                <button mat-stroked-button class="update-btn" (click)="openUpdateModal(task)">
+                    <mat-icon>edit</mat-icon> Update
+                </button>
+            </div>
+            @if (!last) { <mat-divider /> }
+            }
+        </div>
+        }
+    </div>
+
+    <!-- Team Overview (Lead only) -->
+    @if (isLead()) {
+    <div class="section team-section">
+        <button mat-button class="team-toggle" (click)="toggleTeamOverview()">
+            <mat-icon>{{ teamOverviewOpen() ? 'expand_less' : 'expand_more' }}</mat-icon>
+            Team Overview
+        </button>
+
+        @if (teamOverviewOpen()) {
+        <div class="team-list">
+            @for (row of teamRows(); track row.memberName; let ri = $index; let last = $last) {
+            <div class="team-member-row" (click)="toggleMemberRow(ri)">
+                <div class="team-member-main">
+                    <span class="team-member-name">{{ row.memberName }}</span>
+                    <span class="team-status">{{ memberStatus(row) }}</span>
+                </div>
+                <mat-icon>{{ row.isExpanded ? 'expand_less' : 'expand_more' }}</mat-icon>
+            </div>
+
+            @if (row.isExpanded && row.tasks.length > 0) {
+            <div class="team-task-list">
+                @for (t of row.tasks; track t.assignmentId; let tl = $last) {
+                <div class="team-task-row">
+                    <span class="task-title">{{ t.title }}</span>
+                    <span class="item-badge {{ catClass(t.category) }}">{{ catLabel(t.category) }}</span>
+                    <span class="team-task-hrs">{{ t.plannedHours }}h planned · {{ t.hoursCompleted }}h done</span>
+                    <span class="badge-status {{ statusClass(t.status) }}">{{ statusLabel(t.status) }}</span>
+                </div>
+                }
+            </div>
+            }
+            @if (!last) { <mat-divider /> }
+            }
+        </div>
+        }
+    </div>
+    }
+    }
+</div>

@@ -48,7 +48,8 @@ public class BacklogController : ControllerBase
         [FromQuery] BacklogItemStatus? status,
         [FromQuery] string? search)
     {
-        var items = await _repository.GetFilteredAsync(category, status, search);
+        // Always include archived — frontend handles status filtering
+        var items = await _repository.GetFilteredAsync(category, status, search, includeArchived: true);
         return Ok(items);
     }
 

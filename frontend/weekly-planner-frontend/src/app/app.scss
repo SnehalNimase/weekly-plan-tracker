@@ -1,0 +1,75 @@
+/* ── App Footer ────────────────────────────────────────────────────────────── */
+.app-footer {
+    border-top: 1px solid var(--border-color, rgba(0, 0, 0, 0.08));
+    background: var(--surface-bg, #f9fafb);
+    padding: 12px 24px;
+    margin-top: auto;
+}
+
+.footer-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.footer-brand {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--text-secondary, #9ca3af);
+    text-transform: uppercase;
+}
+
+.footer-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.footer-btn {
+    height: 34px !important;
+    font-size: 0.78rem !important;
+    font-weight: 600 !important;
+    border-radius: 8px !important;
+    display: inline-flex !important;
+    align-items: center;
+    gap: 5px;
+    padding: 0 12px !important;
+    color: var(--text-secondary, #6b7280) !important;
+    border-color: rgba(0, 0, 0, 0.12) !important;
+    transition: background 0.15s, color 0.15s !important;
+
+    mat-icon {
+        font-size: 15px;
+        width: 15px;
+        height: 15px;
+    }
+
+    &:hover {
+        background: rgba(0, 0, 0, 0.04) !important;
+        color: var(--text-primary, #111827) !important;
+    }
+}
+
+.seed-btn:hover {
+    color: #10b981 !important;
+    border-color: rgba(16, 185, 129, 0.4) !important;
+    background: rgba(16, 185, 129, 0.05) !important;
+}
+
+.reset-btn:hover {
+    color: #ef4444 !important;
+    border-color: rgba(239, 68, 68, 0.4) !important;
+    background: rgba(239, 68, 68, 0.05) !important;
+}
+
+/* Dark mode */
+:host-context(.dark-mode) .app-footer {
+    background: var(--dark-surface, #1f2937);
+    border-color: rgba(255, 255, 255, 0.08);
+}

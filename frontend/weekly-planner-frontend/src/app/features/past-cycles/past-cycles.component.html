@@ -1,0 +1,39 @@
+<div class="past-cycles-page">
+
+    <button mat-button class="back-btn" routerLink="/home">
+        <mat-icon>arrow_back</mat-icon> Home
+    </button>
+    <h1 class="page-title">Past Weeks</h1>
+    <p class="subtitle">Look at completed planning cycles.</p>
+
+    @if (isLoading()) {
+    <div class="loading-state"><mat-progress-spinner mode="indeterminate" diameter="40" /></div>
+    }
+
+    @if (!isLoading()) {
+    @if (cycles().length === 0) {
+    <div class="empty-state">
+        <mat-icon>history</mat-icon>
+        <p>No completed weeks yet.</p>
+    </div>
+    } @else {
+    <div class="cycles-list">
+        @for (cycle of cycles(); track cycle.id; let last = $last) {
+        <div class="cycle-row">
+            <div class="cycle-info">
+                <span class="cycle-week">Week of {{ cycle.weekStartDate | date:'MMM d, y' }}</span>
+                <span class="cycle-members">{{ cycle.activeMembers }} member{{ cycle.activeMembers !== 1 ? 's' : ''
+                    }}</span>
+                <span class="badge-status {{ cycleStatusClass(cycle.status) }}">{{ cycleStatusLabel(cycle.status)
+                    }}</span>
+            </div>
+            <button mat-stroked-button class="view-btn" (click)="viewDashboard(cycle)">
+                <mat-icon>open_in_new</mat-icon> View Dashboard
+            </button>
+        </div>
+        @if (!last) { <mat-divider /> }
+        }
+    </div>
+    }
+    }
+</div>

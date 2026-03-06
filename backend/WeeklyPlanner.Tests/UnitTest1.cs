@@ -1,4 +1,4 @@
-﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 using WeeklyPlanner.Core.DTOs;
 using WeeklyPlanner.Core.Interfaces;
 using WeeklyPlanner.Core.Models;
@@ -17,7 +17,7 @@ public class TeamMemberRepositoryTests
         return new WeeklyPlannerDbContext(options);
     }
 
-    // ─── 1. Create Member ────────────────────────────────────────────────────
+    // --- 1. Create Member ----------------------------------------------------
 
     [Fact]
     public async Task AddAsync_ShouldReturnMemberWithGeneratedId()
@@ -31,7 +31,7 @@ public class TeamMemberRepositoryTests
         Assert.NotEqual(Guid.Empty, result.Id);
         Assert.Equal("Alice", result.Name);
         Assert.True(result.IsActive);
-        Assert.False(result.IsLead);
+        Assert.True(result.IsLead);   // First member auto-promoted to Lead
     }
 
     [Fact]
@@ -48,7 +48,7 @@ public class TeamMemberRepositoryTests
         Assert.NotEqual(result1.Id, result2.Id);
     }
 
-    // ─── 2. Get All Active Members ───────────────────────────────────────────
+    // --- 2. Get All Active Members -------------------------------------------
 
     [Fact]
     public async Task GetAllActiveAsync_ShouldReturnOnlyActiveMembers()
@@ -66,7 +66,7 @@ public class TeamMemberRepositoryTests
         Assert.Equal("Alice", activeMembers.First().Name);
     }
 
-    // ─── 3. Get By Id ────────────────────────────────────────────────────────
+    // --- 3. Get By Id --------------------------------------------------------
 
     [Fact]
     public async Task GetByIdAsync_ShouldReturnCorrectMember()
@@ -92,7 +92,7 @@ public class TeamMemberRepositoryTests
         Assert.Null(result);
     }
 
-    // ─── 4. Update Name ──────────────────────────────────────────────────────
+    // --- 4. Update Name ------------------------------------------------------
 
     [Fact]
     public async Task UpdateNameAsync_ShouldUpdateMemberName()
@@ -118,7 +118,7 @@ public class TeamMemberRepositoryTests
         Assert.Null(result);
     }
 
-    // ─── 5. Make Lead ────────────────────────────────────────────────────────
+    // --- 5. Make Lead --------------------------------------------------------
 
     [Fact]
     public async Task MakeLeadAsync_ShouldSetIsLead_AndDemotePreviousLead()
@@ -151,7 +151,7 @@ public class TeamMemberRepositoryTests
         Assert.Null(result);
     }
 
-    // ─── 6. Deactivate ───────────────────────────────────────────────────────
+    // --- 6. Deactivate -------------------------------------------------------
 
     [Fact]
     public async Task DeactivateAsync_ShouldSetIsActiveFalse()
@@ -180,7 +180,7 @@ public class TeamMemberRepositoryTests
         Assert.Null(result);
     }
 
-    // ─── 7. Reactivate ───────────────────────────────────────────────────────
+    // --- 7. Reactivate -------------------------------------------------------
 
     [Fact]
     public async Task ReactivateAsync_ShouldSetIsActiveTrue()
@@ -219,7 +219,7 @@ public class BacklogRepositoryTests
         return new WeeklyPlannerDbContext(options);
     }
 
-    // ─── 8. Create ───────────────────────────────────────────────────────────
+    // --- 8. Create -----------------------------------------------------------
 
     [Fact]
     public async Task AddAsync_ShouldReturnItemWithGeneratedId()
@@ -236,7 +236,7 @@ public class BacklogRepositoryTests
         Assert.False(result.IsArchived);
     }
 
-    // ─── 9. Get Filtered ─────────────────────────────────────────────────────
+    // --- 9. Get Filtered -----------------------------------------------------
 
     [Fact]
     public async Task GetFilteredAsync_NoFilters_ShouldReturnAllNonArchived()
@@ -298,7 +298,7 @@ public class BacklogRepositoryTests
         Assert.Contains("login", results.First().Title.ToLower());
     }
 
-    // ─── 10. Get By Id ───────────────────────────────────────────────────────
+    // --- 10. Get By Id -------------------------------------------------------
 
     [Fact]
     public async Task GetByIdAsync_ShouldReturnCorrectItem()
@@ -313,7 +313,7 @@ public class BacklogRepositoryTests
         Assert.Equal("Fix bug", found!.Title);
     }
 
-    // ─── 11. Update ──────────────────────────────────────────────────────────
+    // --- 11. Update ----------------------------------------------------------
 
     [Fact]
     public async Task UpdateAsync_ShouldUpdateAllFields()
@@ -344,7 +344,7 @@ public class BacklogRepositoryTests
         Assert.Null(result);
     }
 
-    // ─── 12. Archive ─────────────────────────────────────────────────────────
+    // --- 12. Archive ---------------------------------------------------------
 
     [Fact]
     public async Task ArchiveAsync_ShouldSetIsArchivedTrue()
@@ -359,7 +359,7 @@ public class BacklogRepositoryTests
         Assert.True(archived!.IsArchived);
     }
 
-    // ─── 13. Delete ──────────────────────────────────────────────────────────
+    // --- 13. Delete ----------------------------------------------------------
 
     [Fact]
     public async Task DeleteAsync_ShouldRemoveItemPermanently()
@@ -397,7 +397,7 @@ public class AssignmentRepositoryTests
         return new WeeklyPlannerDbContext(options);
     }
 
-    // Shared helper — creates a CycleMember in a Planning-state cycle
+    // Shared helper � creates a CycleMember in a Planning-state cycle
     private async Task<(CycleMember CycleMember, BacklogItem BacklogItem)> SetupPlanningCycleAsync(
         WeeklyPlannerDbContext context,
         decimal featurePercent = 100, decimal bugPercent = 0,
@@ -445,7 +445,7 @@ public class AssignmentRepositoryTests
         return (cycleMember, backlogItem);
     }
 
-    // ─── 21. Claim ───────────────────────────────────────────────────────────
+    // --- 21. Claim -----------------------------------------------------------
 
     [Fact]
     public async Task Claim_ShouldCreateAssignmentAndMemberPlan()
@@ -454,8 +454,8 @@ public class AssignmentRepositoryTests
         var (cm, item) = await SetupPlanningCycleAsync(context);
         var repo = new AssignmentRepository(context);
 
-        var dto = new ClaimBacklogItemDto { CycleMemberId = cm.Id, BacklogItemId = item.Id, PlannedHours = 2.5m };
-        var (assignment, error) = await repo.ClaimAsync(dto);
+        var dto = new ClaimBacklogItemDto { CycleId = cm.CycleId, MemberId = cm.TeamMemberId, BacklogItemId = item.Id, PlannedHours = 2.5m };
+        var (assignment, _, error) = await repo.ClaimAsync(dto);
 
         Assert.Null(error);
         Assert.NotNull(assignment);
@@ -474,8 +474,8 @@ public class AssignmentRepositoryTests
         var (cm, item) = await SetupPlanningCycleAsync(context);
         var repo = new AssignmentRepository(context);
 
-        var dto = new ClaimBacklogItemDto { CycleMemberId = cm.Id, BacklogItemId = item.Id, PlannedHours = 1.3m };
-        var (assignment, error) = await repo.ClaimAsync(dto);
+        var dto = new ClaimBacklogItemDto { CycleId = cm.CycleId, MemberId = cm.TeamMemberId, BacklogItemId = item.Id, PlannedHours = 1.3m };
+        var (assignment, _, error) = await repo.ClaimAsync(dto);
 
         Assert.Null(assignment);
         Assert.Contains("0.5", error);
@@ -489,7 +489,7 @@ public class AssignmentRepositoryTests
         var repo = new AssignmentRepository(context);
 
         // Claim 28h first
-        var dto1 = new ClaimBacklogItemDto { CycleMemberId = cm.Id, BacklogItemId = item.Id, PlannedHours = 28m };
+        var dto1 = new ClaimBacklogItemDto { CycleId = cm.CycleId, MemberId = cm.TeamMemberId, BacklogItemId = item.Id, PlannedHours = 28m };
         await repo.ClaimAsync(dto1);
 
         // Now try to add 3h more (would total 31h)
@@ -497,8 +497,8 @@ public class AssignmentRepositoryTests
         context.BacklogItems.Add(item2);
         await context.SaveChangesAsync();
 
-        var dto2 = new ClaimBacklogItemDto { CycleMemberId = cm.Id, BacklogItemId = item2.Id, PlannedHours = 3m };
-        var (assignment, error) = await repo.ClaimAsync(dto2);
+        var dto2 = new ClaimBacklogItemDto { CycleId = cm.CycleId, MemberId = cm.TeamMemberId, BacklogItemId = item2.Id, PlannedHours = 3m };
+        var (assignment, _, error) = await repo.ClaimAsync(dto2);
 
         Assert.Null(assignment);
         Assert.Contains("capacity", error);
@@ -513,7 +513,7 @@ public class AssignmentRepositoryTests
         var repo = new AssignmentRepository(context);
 
         // Claim 14h Feature first
-        var dto1 = new ClaimBacklogItemDto { CycleMemberId = cm.Id, BacklogItemId = item.Id, PlannedHours = 14m };
+        var dto1 = new ClaimBacklogItemDto { CycleId = cm.CycleId, MemberId = cm.TeamMemberId, BacklogItemId = item.Id, PlannedHours = 14m };
         await repo.ClaimAsync(dto1);
 
         // Try to claim 2h more Feature (total 16h > 15h budget)
@@ -521,8 +521,8 @@ public class AssignmentRepositoryTests
         context.BacklogItems.Add(item2);
         await context.SaveChangesAsync();
 
-        var dto2 = new ClaimBacklogItemDto { CycleMemberId = cm.Id, BacklogItemId = item2.Id, PlannedHours = 2m };
-        var (assignment, error) = await repo.ClaimAsync(dto2);
+        var dto2 = new ClaimBacklogItemDto { CycleId = cm.CycleId, MemberId = cm.TeamMemberId, BacklogItemId = item2.Id, PlannedHours = 2m };
+        var (assignment, _, error) = await repo.ClaimAsync(dto2);
 
         Assert.Null(assignment);
         Assert.Contains("budget", error);
@@ -535,15 +535,15 @@ public class AssignmentRepositoryTests
         var (cm, item) = await SetupPlanningCycleAsync(context);
         var repo = new AssignmentRepository(context);
 
-        var dto = new ClaimBacklogItemDto { CycleMemberId = cm.Id, BacklogItemId = item.Id, PlannedHours = 2m };
-        await repo.ClaimAsync(dto);             // First claim — success
-        var (again, error) = await repo.ClaimAsync(dto); // Duplicate
+        var dto = new ClaimBacklogItemDto { CycleId = cm.CycleId, MemberId = cm.TeamMemberId, BacklogItemId = item.Id, PlannedHours = 2m };
+        await repo.ClaimAsync(dto);             // First claim � success
+        var (again, _, error) = await repo.ClaimAsync(dto); // Duplicate
 
         Assert.Null(again);
         Assert.Contains("already claimed", error);
     }
 
-    // ─── 22. Update Hours ────────────────────────────────────────────────────
+    // --- 22. Update Hours ----------------------------------------------------
 
     [Fact]
     public async Task UpdateHours_ShouldUpdate_WhenValid()
@@ -552,7 +552,7 @@ public class AssignmentRepositoryTests
         var (cm, item) = await SetupPlanningCycleAsync(context);
         var repo = new AssignmentRepository(context);
 
-        var (created, _) = await repo.ClaimAsync(new ClaimBacklogItemDto { CycleMemberId = cm.Id, BacklogItemId = item.Id, PlannedHours = 2m });
+        var (created, _, _) = await repo.ClaimAsync(new ClaimBacklogItemDto { CycleId = cm.CycleId, MemberId = cm.TeamMemberId, BacklogItemId = item.Id, PlannedHours = 2m });
         var (updated, error) = await repo.UpdateHoursAsync(created!.Id, 4.5m);
 
         Assert.Null(error);
@@ -566,14 +566,14 @@ public class AssignmentRepositoryTests
         var (cm, item) = await SetupPlanningCycleAsync(context);
         var repo = new AssignmentRepository(context);
 
-        var (created, _) = await repo.ClaimAsync(new ClaimBacklogItemDto { CycleMemberId = cm.Id, BacklogItemId = item.Id, PlannedHours = 2m });
+        var (created, _, _) = await repo.ClaimAsync(new ClaimBacklogItemDto { CycleId = cm.CycleId, MemberId = cm.TeamMemberId, BacklogItemId = item.Id, PlannedHours = 2m });
         var (updated, error) = await repo.UpdateHoursAsync(created!.Id, 31m); // 31 > 30 cap
 
         Assert.Null(updated);
         Assert.Contains("capacity", error);
     }
 
-    // ─── 23. Remove ──────────────────────────────────────────────────────────
+    // --- 23. Remove ----------------------------------------------------------
 
     [Fact]
     public async Task Remove_ShouldDeleteAssignment_AndResetReadyState()
@@ -582,7 +582,7 @@ public class AssignmentRepositoryTests
         var (cm, item) = await SetupPlanningCycleAsync(context);
         var repo = new AssignmentRepository(context);
 
-        var (created, _) = await repo.ClaimAsync(new ClaimBacklogItemDto { CycleMemberId = cm.Id, BacklogItemId = item.Id, PlannedHours = 3m });
+        var (created, _, _) = await repo.ClaimAsync(new ClaimBacklogItemDto { CycleId = cm.CycleId, MemberId = cm.TeamMemberId, BacklogItemId = item.Id, PlannedHours = 3m });
         await repo.MarkReadyAsync(cm.Id); // Mark ready first
 
         var (success, error) = await repo.RemoveAsync(created!.Id);
@@ -593,7 +593,7 @@ public class AssignmentRepositoryTests
         Assert.False(plan!.IsReady); // Reset to not-ready
     }
 
-    // ─── 24. Mark Ready ──────────────────────────────────────────────────────
+    // --- 24. Mark Ready ------------------------------------------------------
 
     [Fact]
     public async Task MarkReady_ShouldSetIsReadyTrue()
@@ -602,7 +602,7 @@ public class AssignmentRepositoryTests
         var (cm, item) = await SetupPlanningCycleAsync(context);
         var repo = new AssignmentRepository(context);
 
-        await repo.ClaimAsync(new ClaimBacklogItemDto { CycleMemberId = cm.Id, BacklogItemId = item.Id, PlannedHours = 4m });
+        await repo.ClaimAsync(new ClaimBacklogItemDto { CycleId = cm.CycleId, MemberId = cm.TeamMemberId, BacklogItemId = item.Id, PlannedHours = 4m });
         var (plan, error) = await repo.MarkReadyAsync(cm.Id);
 
         Assert.Null(error);
@@ -622,7 +622,7 @@ public class ProgressRepositoryTests
         return new WeeklyPlannerDbContext(options);
     }
 
-    // Creates a full setup: Planning cycle → CycleMember → TaskAssignment with BacklogItem
+    // Creates a full setup: Planning cycle ? CycleMember ? TaskAssignment with BacklogItem
     private async Task<TaskAssignment> SetupAssignmentAsync(
         WeeklyPlannerDbContext context,
         BacklogItemStatus initialStatus = BacklogItemStatus.NotStarted)
@@ -646,7 +646,7 @@ public class ProgressRepositoryTests
         return assignment;
     }
 
-    // ─── 25. Update Progress ─────────────────────────────────────────────────
+    // --- 25. Update Progress -------------------------------------------------
 
     [Fact]
     public async Task UpdateProgress_ShouldSaveHistoryEntry_AndUpdateStatus()
@@ -736,7 +736,7 @@ public class ProgressRepositoryTests
         Assert.Equal(to, entry.ToStatus);
     }
 
-    // ─── 26. Get History ─────────────────────────────────────────────────────
+    // --- 26. Get History -----------------------------------------------------
 
     [Fact]
     public async Task GetHistory_ShouldReturnEntriesNewestFirst()
@@ -767,7 +767,7 @@ public class ProgressRepositoryTests
         Assert.Empty(history);
     }
 
-    // ─── 27. Get My Progress ─────────────────────────────────────────────────
+    // --- 27. Get My Progress -------------------------------------------------
 
     [Fact]
     public async Task GetMyProgress_ShouldReturnAllAssignmentsForCycleMember()
@@ -901,14 +901,14 @@ public class DashboardServiceTests
         var result = await service.GetSummaryAsync(cycle.Id);
 
         Assert.NotNull(result);
-        // Feature: Alice (60%×30=18h) + Bob (100%×30=30h) = 48h budget
+        // Feature: Alice (60%�30=18h) + Bob (100%�30=30h) = 48h budget
         var featureCat = result!.CategoryBreakdown.First(c => c.Category == BacklogItemCategory.Feature);
         Assert.Equal(48m, featureCat.BudgetHours);
         Assert.Equal(14m, featureCat.PlannedHours);     // Feature A (8) + Feature B (6)
         Assert.Equal(8m, featureCat.CompletedHours);    // Only Feature A completed
         Assert.Equal(2, featureCat.TaskCount);
 
-        // Bug: Alice (40%×30=12h) + Bob (0) = 12h budget
+        // Bug: Alice (40%�30=12h) + Bob (0) = 12h budget
         var bugCat = result.CategoryBreakdown.First(c => c.Category == BacklogItemCategory.Bug);
         Assert.Equal(12m, bugCat.BudgetHours);
         Assert.Equal(4m, bugCat.PlannedHours);

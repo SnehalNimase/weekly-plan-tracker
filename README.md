@@ -17,7 +17,7 @@ coverage, and a live deployed application.
 
 | Service          | URL                                                  |
 | ---------------- | ---------------------------------------------------- |
-| **Frontend**     | https://weekly-planner-frontend.azurestaticapps.net  |
+| **Frontend**     | https://proud-pond-0b6674f00.6.azurestaticapps.net   |
 | **Backend API**  | https://weekly-planner-api.azurewebsites.net         |
 | **Swagger Docs** | https://weekly-planner-api.azurewebsites.net/swagger |
 

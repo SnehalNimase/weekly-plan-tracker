@@ -1,4 +1,4 @@
 export const environment = {
   production: true,
-  apiUrl: '',
+  apiUrl: 'https://weekly-planner-api-ege7a4hgdtb8evdw.centralindia-01.azurewebsites.net',
 };

@@ -35,7 +35,9 @@ builder.Services.AddScoped<ITeamMemberRepository, TeamMemberRepository>();
 builder.Services.AddScoped<IBacklogRepository, BacklogRepository>();
 builder.Services.AddScoped<IAssignmentRepository, AssignmentRepository>();
 builder.Services.AddScoped<IProgressRepository, ProgressRepository>();
+builder.Services.AddScoped<IPlanningCycleRepository, PlanningCycleRepository>();
 builder.Services.AddScoped<IDashboardService, DashboardService>();
+
 
 // Add CORS
 builder.Services.AddCors(options =>

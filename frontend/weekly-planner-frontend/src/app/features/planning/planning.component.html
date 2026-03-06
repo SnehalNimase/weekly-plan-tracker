@@ -1,0 +1,106 @@
+<div class="planning-page">
+
+    <!-- Toast -->
+    @if (toastMessage()) {
+    <div class="top-toast">{{ toastMessage() }}</div>
+    }
+
+    <!-- Header with back link -->
+    <button mat-button class="back-btn" routerLink="/home">
+        <mat-icon>arrow_back</mat-icon> Home
+    </button>
+    <h1 class="page-title">Plan My Work</h1>
+
+    <!-- Info bar -->
+    <div class="info-bar">
+        Your hours: <strong>{{ myPlannedHours() }}h</strong> of <strong>30h</strong> planned.
+        {{ myHoursLeft() }}h left.
+    </div>
+
+    @if (isLoading()) {
+    <div class="loading-state">
+        <mat-progress-spinner mode="indeterminate" diameter="44" />
+    </div>
+    }
+
+    @if (!isLoading()) {
+
+    <!-- ── Category Budget Cards ──────────────────────────────────── -->
+    <div class="cat-cards">
+        @for (c of categoryCards(); track c.key) {
+        <div class="cat-card" [style.--tint-light]="c.tintLight" [style.--tint-dark]="c.tintDark">
+            <div class="cat-top">
+                <span class="item-badge {{ c.cssClass }}">{{ c.label }}</span>
+                @if (c.leftHours === 0) { <span class="full-chip">Full</span> }
+            </div>
+            <div class="cat-stat"><span>Budget</span><strong>{{ c.budgetHours }}h</strong></div>
+            <div class="cat-stat"><span>Claimed</span><strong>{{ c.claimedHours }}h</strong></div>
+            <div class="cat-stat"><span>Left</span><strong [class.over]="c.leftHours === 0">{{ c.leftHours }}h</strong>
+            </div>
+            <div class="cat-bar">
+                <div class="cat-bar-fill" [style.width.%]="barPct(c)"
+                    [style.background]="c.leftHours === 0 ? '#ef4444' : c.barColor">
+                </div>
+            </div>
+        </div>
+        }
+    </div>
+
+    <!-- ── Action buttons ─────────────────────────────────────────── -->
+    <div class="action-row">
+        <button mat-flat-button color="primary" class="add-btn" (click)="addWork()">
+            <mat-icon>add_circle</mat-icon> Add Work from Backlog
+        </button>
+
+        @if (isReady()) {
+        <button mat-stroked-button class="done-btn done-state" disabled>
+            <mat-icon>check_circle</mat-icon> Plan Submitted
+        </button>
+        } @else {
+        <button mat-stroked-button class="done-btn" (click)="markReady()"
+            [disabled]="!canMarkReady() || isMarkingReady()">
+            @if (isMarkingReady()) {
+            <mat-progress-spinner diameter="16" mode="indeterminate" />
+            } @else {
+            <mat-icon>thumb_up</mat-icon>
+            }
+            I'm Done Planning
+        </button>
+        }
+    </div>
+
+    <!-- ── My Plan list ───────────────────────────────────────────── -->
+    <div class="plan-section">
+        <h2 class="section-label">My Plan</h2>
+
+        @if (myAssignments().length === 0) {
+        <div class="empty-plan">
+            <mat-icon>inbox</mat-icon>
+            <p>You haven't picked any work yet.<br />
+                Click <strong>Add Work from Backlog</strong> to get started.</p>
+        </div>
+        } @else {
+        <div class="plan-list">
+            @for (a of myAssignments(); track a.id; let last = $last) {
+            <div class="plan-row">
+                <div class="plan-row-main">
+                    <span class="plan-title">{{ a.backlogItemTitle }}</span>
+                    <span class="item-badge {{ catClass(a.category) }}">{{ catLabel(a.category) }}</span>
+                    <span class="plan-hours">{{ a.plannedHours }}h</span>
+                </div>
+                <div class="plan-row-actions">
+                    <button mat-stroked-button class="change-btn" (click)="changeHours(a)">
+                        <mat-icon>edit</mat-icon> Change Hours
+                    </button>
+                    <button mat-stroked-button class="remove-btn" (click)="removeItem(a)">
+                        <mat-icon>close</mat-icon> Remove
+                    </button>
+                </div>
+            </div>
+            @if (!last) { <mat-divider /> }
+            }
+        </div>
+        }
+    </div>
+    }
+</div>

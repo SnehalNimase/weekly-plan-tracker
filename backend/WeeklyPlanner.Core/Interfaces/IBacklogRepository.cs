@@ -8,7 +8,8 @@ public interface IBacklogRepository
     Task<IEnumerable<BacklogItem>> GetFilteredAsync(
         BacklogItemCategory? category,
         BacklogItemStatus? status,
-        string? search);
+        string? search,
+        bool includeArchived = false);
     Task<BacklogItem?> GetByIdAsync(Guid id);
     Task<BacklogItem?> UpdateAsync(Guid id, string title, string? description,
         BacklogItemCategory category, BacklogItemStatus status, decimal estimatedHours);

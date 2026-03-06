@@ -28,4 +28,7 @@ public interface IPlanningCycleRepository
 
     // 29. Get history — all Completed and Cancelled cycles, newest first
     Task<IEnumerable<PlanningCycle>> GetHistoryAsync();
+
+    // Get a single cycle by ID
+    Task<PlanningCycle?> GetByIdAsync(Guid cycleId);
 }

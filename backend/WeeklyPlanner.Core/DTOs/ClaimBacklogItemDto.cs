@@ -4,8 +4,13 @@ namespace WeeklyPlanner.Core.DTOs;
 
 public class ClaimBacklogItemDto
 {
+    /// <summary>The planning cycle ID</summary>
     [Required]
-    public Guid CycleMemberId { get; set; }
+    public Guid CycleId { get; set; }
+
+    /// <summary>The team member's ID (TeamMember.Id, not CycleMember.Id)</summary>
+    [Required]
+    public Guid MemberId { get; set; }
 
     [Required]
     public Guid BacklogItemId { get; set; }

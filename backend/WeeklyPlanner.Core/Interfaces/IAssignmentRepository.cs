@@ -6,7 +6,7 @@ namespace WeeklyPlanner.Core.Interfaces;
 public interface IAssignmentRepository
 {
     // 21. Claim a backlog item for a member in an active cycle
-    Task<(TaskAssignment? Assignment, string? Error)> ClaimAsync(ClaimBacklogItemDto dto);
+    Task<(TaskAssignment? Assignment, string? BacklogTitle, string? Error)> ClaimAsync(ClaimBacklogItemDto dto);
 
     // 22. Update planned hours on an existing assignment
     Task<(TaskAssignment? Assignment, string? Error)> UpdateHoursAsync(Guid assignmentId, decimal plannedHours);

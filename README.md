@@ -2,9 +2,6 @@
 
 A full-stack team planning application that helps engineering teams manage their weekly work cycles — from backlog grooming to task assignment, progress tracking, and historical reporting.
 
-[![Frontend CI](https://github.com/SnehalNimase/weekly-plan-tracker/actions/workflows/ci.yml/badge.svg)](https://github.com/SnehalNimase/weekly-plan-tracker/actions)
-[![Deploy](https://github.com/SnehalNimase/weekly-plan-tracker/actions/workflows/deploy.yml/badge.svg)](https://github.com/SnehalNimase/weekly-plan-tracker/actions)
-
 ---
 
 ## 🏆 About
@@ -259,7 +256,7 @@ ng test
 
 **Snehal Nimase**
 
-- GitHub: [@SnehalNimase](https://github.com/SnehalNimase/weekly-plan-tracker)
+- GitHub: [@SnehalNimase](https://github.com/SnehalNimase)
 
 ---
 

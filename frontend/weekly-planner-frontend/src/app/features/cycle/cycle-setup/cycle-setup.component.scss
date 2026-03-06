@@ -1,0 +1,240 @@
+.setup-page {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 24px 24px 48px;
+}
+
+.back-btn {
+    color: var(--text-secondary, #6b7280) !important;
+    margin-bottom: 12px;
+}
+
+.page-title {
+    margin: 0 0 24px;
+    font-size: 1.6rem;
+    font-weight: 900;
+    font-family: 'Inter', sans-serif;
+    color: var(--text-primary, #111827);
+}
+
+.setup-card {
+    border-radius: 18px !important;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, .08) !important;
+
+    mat-card-content {
+        padding: 32px !important;
+    }
+}
+
+/* ── Sections ─────────────────────────────────────────────────────────────── */
+.form-section {
+    padding: 20px 0;
+}
+
+.form-section:first-child {
+    padding-top: 0;
+}
+
+.section-label {
+    margin: 0 0 16px;
+    font-size: 0.92rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-secondary, #6b7280);
+}
+
+/* ── Date ─────────────────────────────────────────────────────────────────── */
+.date-row {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+}
+
+.date-field {
+    flex: 1;
+}
+
+.work-period {
+    margin: 6px 0 0;
+    font-size: 0.82rem;
+    color: var(--text-secondary, #6b7280);
+    font-style: italic;
+}
+
+/* ── Member checkboxes ────────────────────────────────────────────────────── */
+.loading-inline {
+    display: flex;
+    justify-content: center;
+    padding: 16px;
+}
+
+.member-checkboxes {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin-bottom: 12px;
+}
+
+.member-check-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background .12s;
+
+    &:hover {
+        background: rgba(0, 0, 0, .04);
+    }
+
+    input[type="checkbox"] {
+        width: 16px;
+        height: 16px;
+        cursor: pointer;
+    }
+}
+
+.member-check-name {
+    font-size: 0.92rem;
+    font-weight: 600;
+    flex: 1;
+    color: var(--text-primary, #111827);
+}
+
+.role-chip {
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 999px;
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.member-summary {
+    margin: 8px 0 0;
+    font-size: 0.85rem;
+    color: var(--text-secondary, #6b7280);
+}
+
+/* ── Percentage inputs ────────────────────────────────────────────────────── */
+.pct-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+
+    @media (max-width: 500px) {
+        grid-template-columns: 1fr;
+    }
+}
+
+.pct-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.pct-label {
+    font-size: 0.78rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+}
+
+.client-label {
+    color: #3b82f6;
+}
+
+.tech-label {
+    color: #f97316;
+}
+
+.rd-label {
+    color: #22c55e;
+}
+
+.pct-input {
+    width: 100%;
+    height: 48px;
+    border-radius: 10px;
+    border: 1.5px solid rgba(0, 0, 0, .15);
+    padding: 0 12px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-align: center;
+    background: var(--card-bg, #fff);
+    color: var(--text-primary, #111827);
+    transition: border-color .15s;
+
+    &:focus {
+        outline: none;
+        border-color: var(--mat-sys-primary, #6366f1);
+    }
+
+    &::-webkit-inner-spin-button {
+        opacity: 1;
+    }
+}
+
+.pct-total {
+    margin: 14px 0 0;
+    font-size: 0.88rem;
+    font-weight: 700;
+
+    &.valid {
+        color: #10b981;
+    }
+
+    &.invalid {
+        color: #ef4444;
+    }
+}
+
+/* ── Budget pills ─────────────────────────────────────────────────────────── */
+.budget-pills {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+}
+
+.budget-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #fff;
+
+    &.client {
+        background: #3b82f6;
+    }
+
+    &.tech {
+        background: #f97316;
+    }
+
+    &.rd {
+        background: #22c55e;
+    }
+}
+
+/* ── Action ───────────────────────────────────────────────────────────────── */
+.action-row {
+    margin-top: 24px;
+}
+
+.open-btn {
+    width: 100%;
+    height: 50px !important;
+    border-radius: 12px !important;
+    font-size: 1rem !important;
+    font-weight: 800 !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}

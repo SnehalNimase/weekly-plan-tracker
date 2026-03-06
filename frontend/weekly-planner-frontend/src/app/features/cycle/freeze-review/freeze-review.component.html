@@ -1,0 +1,108 @@
+<div class="freeze-page">
+
+    <button mat-button class="back-btn" (click)="router.navigate(['/home'])">
+        <mat-icon>arrow_back</mat-icon> Home
+    </button>
+
+    <h1 class="page-title">Review the Team's Plan</h1>
+
+    @if (isLoading()) {
+    <div class="loading-state">
+        <mat-progress-spinner mode="indeterminate" diameter="48" />
+    </div>
+    }
+
+    @if (!isLoading() && !hasError()) {
+    <p class="subtitle">{{ subtitle() }}</p>
+
+    <!-- ── Category Summary ──────────────────────────────────────────── -->
+    <section class="review-section">
+        <h2 class="section-label">Category Summary</h2>
+        <div class="summary-table">
+            <div class="summary-header">
+                <span>Category</span><span>Budget</span><span>Planned</span><span>Status</span>
+            </div>
+            <mat-divider />
+            @for (row of categoryRows(); track row.category) {
+            <div class="summary-row">
+                <span><span class="item-badge {{ row.cssClass }}">{{ row.label }}</span></span>
+                <span class="mono">{{ row.budgetHours }}h</span>
+                <span class="mono">{{ row.plannedHours }}h</span>
+                <span class="status-cell">
+                    @if (row.diff === 0) {
+                    <span class="status-ok">✓ On track</span>
+                    } @else if (row.diff < 0) { <span class="status-warn">⚠ Off by {{ -row.diff }}h</span>
+                } @else {
+                <span class="status-over">⚠ Over by {{ row.diff }}h</span>
+                }
+                </span>
+            </div>
+            <mat-divider />
+            }
+        </div>
+    </section>
+
+    <!-- ── Member Summary ────────────────────────────────────────────── -->
+    <section class="review-section">
+        <h2 class="section-label">Member Summary</h2>
+        <div class="summary-table">
+            @for (m of memberRows(); track m.name; let last = $last) {
+            <div class="summary-row member-row">
+                <span class="member-name">{{ m.name }}</span>
+                <span class="mono">{{ m.plannedHours }}h / 30h</span>
+                <span class="status-cell">
+                    @if (m.isReady) {
+                    <span class="status-ok">✓ Ready</span>
+                    } @else {
+                    <span class="status-pending">Not yet</span>
+                    }
+                </span>
+            </div>
+            @if (!last) { <mat-divider /> }
+            }
+        </div>
+    </section>
+
+    <!-- ── Validation Panel ──────────────────────────────────────────── -->
+    @if (hasIssues()) {
+    <div class="issues-panel">
+        <h3 class="issues-title">
+            <mat-icon>block</mat-icon> Can't freeze yet:
+        </h3>
+        <ul class="issues-list">
+            @for (issue of validationIssues(); track issue.text) {
+            <li>{{ issue.text }}</li>
+            }
+        </ul>
+    </div>
+    } @else {
+    <div class="all-good-panel">
+        <mat-icon>check_circle</mat-icon>
+        All checks passed! Ready to freeze.
+    </div>
+    }
+
+    <!-- ── Action Buttons ────────────────────────────────────────────── -->
+    <div class="action-row">
+        <button mat-flat-button color="primary" class="freeze-btn" (click)="freezeCycle()"
+            [disabled]="hasIssues() || isFreezing()">
+            @if (isFreezing()) {
+            <mat-progress-spinner diameter="18" mode="indeterminate" />
+            } @else {
+            <mat-icon>ac_unit</mat-icon>
+            }
+            Freeze the Plan
+        </button>
+
+        <button mat-stroked-button class="cancel-btn" (click)="cancelPlanning()" [disabled]="isCancelling()">
+            @if (isCancelling()) {
+            <mat-progress-spinner diameter="18" mode="indeterminate" />
+            } @else {
+            <mat-icon>cancel</mat-icon>
+            }
+            Cancel Planning
+        </button>
+    </div>
+    }
+
+</div>

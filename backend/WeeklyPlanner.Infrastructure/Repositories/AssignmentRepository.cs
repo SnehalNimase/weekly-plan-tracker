@@ -17,49 +17,49 @@ public class AssignmentRepository : IAssignmentRepository
 
     // ─── 21. Claim Backlog Item ───────────────────────────────────────────────
 
-    public async Task<(TaskAssignment? Assignment, string? Error)> ClaimAsync(ClaimBacklogItemDto dto)
+    public async Task<(TaskAssignment? Assignment, string? BacklogTitle, string? Error)> ClaimAsync(ClaimBacklogItemDto dto)
     {
-        // Load CycleMember with its parent cycle
+        // Resolve the CycleMember from CycleId + MemberId (what the frontend sends)
         var cycleMember = await _context.CycleMembers
             .Include(cm => cm.Cycle)
-            .FirstOrDefaultAsync(cm => cm.Id == dto.CycleMemberId);
+            .FirstOrDefaultAsync(cm => cm.CycleId == dto.CycleId && cm.TeamMemberId == dto.MemberId);
 
         if (cycleMember == null)
-            return (null, "Cycle member not found.");
+            return (null, null, "You are not enrolled in this planning cycle. Please contact your Team Lead.");
 
         // Cycle must be in Planning state
         if (cycleMember.Cycle.Status != CycleStatus.Planning)
-            return (null, "Assignments can only be made when the cycle is in Planning state.");
+            return (null, null, "Assignments can only be made when the cycle is in Planning state.");
 
         // Backlog item must exist and not be archived
         var backlogItem = await _context.BacklogItems.FindAsync(dto.BacklogItemId);
         if (backlogItem == null || backlogItem.IsArchived)
-            return (null, "Backlog item not found or is archived.");
+            return (null, null, "Backlog item not found or is archived.");
 
         // Validation 1: 0.5-hour increments
         if (dto.PlannedHours % 0.5m != 0)
-            return (null, "Planned hours must be in 0.5-hour increments (e.g. 0.5, 1.0, 1.5).");
+            return (null, null, "Planned hours must be in 0.5-hour increments (e.g. 0.5, 1.0, 1.5).");
 
         // Validation 2: No duplicate claim in the same cycle
         var duplicate = await _context.TaskAssignments
-            .AnyAsync(a => a.CycleMemberId == dto.CycleMemberId
+            .AnyAsync(a => a.CycleMemberId == cycleMember.Id
                         && a.BacklogItemId == dto.BacklogItemId);
         if (duplicate)
-            return (null, "You have already claimed this backlog item in the current cycle.");
+            return (null, null, "You have already claimed this backlog item in the current cycle.");
 
         // Validation 3: 30h total cap
         var currentTotal = await _context.TaskAssignments
-            .Where(a => a.CycleMemberId == dto.CycleMemberId)
+            .Where(a => a.CycleMemberId == cycleMember.Id)
             .SumAsync(a => (decimal?)a.PlannedHours) ?? 0m;
 
         if (currentTotal + dto.PlannedHours > cycleMember.CapacityHours)
-            return (null, $"Adding {dto.PlannedHours}h would exceed your {cycleMember.CapacityHours}h weekly capacity. " +
+            return (null, null, $"Adding {dto.PlannedHours}h would exceed your {cycleMember.CapacityHours}h weekly capacity. " +
                           $"You have {cycleMember.CapacityHours - currentTotal}h remaining.");
 
         // Validation 4: Category budget
         var categoryBudget = GetCategoryBudget(cycleMember, backlogItem.Category);
         var categoryUsed = await _context.TaskAssignments
-            .Where(a => a.CycleMemberId == dto.CycleMemberId)
+            .Where(a => a.CycleMemberId == cycleMember.Id)
             .Join(_context.BacklogItems,
                 a => a.BacklogItemId,
                 b => b.Id,
@@ -68,7 +68,7 @@ public class AssignmentRepository : IAssignmentRepository
             .SumAsync(x => (decimal?)x.PlannedHours) ?? 0m;
 
         if (categoryUsed + dto.PlannedHours > categoryBudget)
-            return (null, $"Adding {dto.PlannedHours}h to {backlogItem.Category} would exceed your " +
+            return (null, null, $"Adding {dto.PlannedHours}h to {backlogItem.Category} would exceed your " +
                           $"{categoryBudget}h budget for that category. " +
                           $"You have {categoryBudget - categoryUsed}h remaining.");
 
@@ -76,7 +76,7 @@ public class AssignmentRepository : IAssignmentRepository
         var assignment = new TaskAssignment
         {
             Id = Guid.NewGuid(),
-            CycleMemberId = dto.CycleMemberId,
+            CycleMemberId = cycleMember.Id,
             BacklogItemId = dto.BacklogItemId,
             PlannedHours = dto.PlannedHours,
             CreatedAt = DateTime.UtcNow
@@ -85,19 +85,19 @@ public class AssignmentRepository : IAssignmentRepository
 
         // Auto-create MemberPlan if first assignment
         var planExists = await _context.MemberPlans
-            .AnyAsync(p => p.CycleMemberId == dto.CycleMemberId);
+            .AnyAsync(p => p.CycleMemberId == cycleMember.Id);
         if (!planExists)
         {
             _context.MemberPlans.Add(new MemberPlan
             {
                 Id = Guid.NewGuid(),
-                CycleMemberId = dto.CycleMemberId,
+                CycleMemberId = cycleMember.Id,
                 IsReady = false
             });
         }
 
         await _context.SaveChangesAsync();
-        return (assignment, null);
+        return (assignment, backlogItem.Title, null);
     }
 
     // ─── 22. Update Assignment Hours ──────────────────────────────────────────

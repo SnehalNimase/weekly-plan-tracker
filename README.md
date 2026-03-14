@@ -15,11 +15,11 @@ coverage, and a live deployed application.
 
 ## 🌐 Live Demo
 
-| Service          | URL                                                  |
-| ---------------- | ---------------------------------------------------- |
-| **Frontend**     | https://proud-pond-0b6674f00.6.azurestaticapps.net   |
-| **Backend API**  | https://weekly-planner-api-ege7a4hgdtb8evdw.centralindia-01.azurewebsites.net         |
-| **Swagger Docs** | https://weekly-planner-api-ege7a4hgdtb8evdw.centralindia-01.azurewebsites.net/swagger |
+| Service          | URL                                                                                          |
+| ---------------- | -------------------------------------------------------------------------------------------- |
+| **Frontend**     | https://delightful-plant-0279b3c00.1.azurestaticapps.net                                     |
+| **Backend API**  | https://weekly-planner-api-v2-ind-egamasghg4bfcta0.centralindia-01.azurewebsites.net         |
+| **Swagger Docs** | https://weekly-planner-api-v2-ind-egamasghg4bfcta0.centralindia-01.azurewebsites.net/swagger |
 
 ---
 

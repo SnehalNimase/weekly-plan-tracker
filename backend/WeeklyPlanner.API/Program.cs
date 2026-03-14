@@ -51,7 +51,8 @@ builder.Services.AddCors(options =>
         policy.WithOrigins(
             "http://localhost:4200",
             "https://weekly-planner-frontend.azurestaticapps.net",
-            "https://proud-pond-0b6674f00.6.azurestaticapps.net"
+            "https://proud-pond-0b6674f00.6.azurestaticapps.net",
+            "https://delightful-plant-0279b3c00.1.azurestaticapps.net"
         )
         .AllowAnyHeader()
         .AllowAnyMethod();
@@ -74,15 +75,15 @@ app.UseExceptionHandler(errApp =>
     {
         context.Response.ContentType = "application/problem+json";
         var feature = context.Features.Get<IExceptionHandlerFeature>();
-        var isDev   = app.Environment.IsDevelopment();
+        var isDev = app.Environment.IsDevelopment();
 
         context.Response.StatusCode = 500;
         await context.Response.WriteAsJsonAsync(new
         {
-            status  = 500,
-            title   = "An unexpected error occurred.",
+            status = 500,
+            title = "An unexpected error occurred.",
             // Only expose details in Development — hide in Production
-            detail  = isDev ? feature?.Error?.ToString() : "Please contact support.",
+            detail = isDev ? feature?.Error?.ToString() : "Please contact support.",
         });
     });
 });
